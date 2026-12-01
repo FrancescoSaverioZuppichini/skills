@@ -248,3 +248,11 @@ comment walls over simple code.
 - Import a check as a function. Don't spawn a script and compare its stdout.
 - Prove each test by breaking the code it guards once; a test that never failed proves nothing.
 - One test file per job, with shared setup in one file. Drop tests that repeat another.
+
+
+## Project Style Discovery & Mandatory Code-Hygiene Hunt
+
+- **Always load the repo's coding style first:** Check for `docs/CODING_STYLE.md`, `CODING_STYLE.md`, or any style guide referenced in `AGENTS.md` and enforce every rule strictly alongside general `unslop` standards.
+- **Hunt and delete wrong/out-of-sync comments:** Verify every comment against the actual code directly below it. Delete any comment that is stale, redundant, or contradicted by the implementation. Keep only rare, verified non-obvious hardware/math invariants (e.g., PTX/MMA register layouts, spill barriers) or explicit lint guards (`// perf-lint-ok:`).
+- **Crisp, zero-stutter naming (namespace = noun, function = 1–2 word verb):** Follow Go / Rust / Abseil / FlashInfer style — let the module/namespace or struct carry the noun and never repeat it in the function name (`residency::ensure_vram`, `heap.trim`, `lora::fold`, `geometry::fit_mp`, `uploader.push` — NOT bloated Java names, and NOT vague names like `put`, `place`, `fast_lagged` that require a comment to decode). Keep boolean flags short and specific (`reuse_kv_stats`, not `fast_lagged`).
+- **Deduplicate across sibling modules:** Whenever two modules repeat boilerplate (e.g., uploaders, cuBLASLt descriptors, RAII GPU buffers), extract ONE shared helper in the proper core module and cut total LOC.
