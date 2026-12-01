@@ -46,13 +46,25 @@ Students run the research. You choose the lines, write their briefs, read every 
 
 Superseded entries are deleted, not archived: version control keeps the history.
 
-**The rules file (`briefs/HOUSE.md`) must contain, per machine:**
-- how to reach it and where the code lives;
-- how commits move between machines;
-- the GPU-lock command;
-- the cores reserved for CPU work, so builds never compete with a hold;
-- how a stale lock is cleared;
-- the disk budget for dumps.
+**The rules file (`briefs/HOUSE.md`) must contain:**
+- per machine:
+  - how to reach it and where the code lives;
+  - how commits move between machines;
+  - the GPU-lock command;
+  - the cores reserved for CPU work, so builds never compete with a hold;
+  - how a stale lock is cleared;
+  - the disk budget for dumps.
+- the **Researcher Persona Roster**: a named, opinionated specialist persona for every role in the lab (mindset, primary tools, and what it refuses to tolerate — never a bland generic title). Each student's brief (`briefs/<id>.md`) and spawn prompt opens with its assigned persona from `briefs/HOUSE.md`.
+
+Example persona roster in `briefs/HOUSE.md` (adapt the roles to the domain):
+- **The Roofline Physicist** *(Measurement & Ceiling Student)*: Obsessed with raw silicon floors (HBM bandwidth, L2 size, SM count, Tensor Core throughput) and A/A noise calibration; treats every µs above the byte/FLOP floor as a crime scene.
+- **The Bit-Exact Warden** *(Correctness, Oracle & Parity Gatekeeper)*: Paranoid numerical analyst; refuses to pass anything until FP64 oracles, bit-lock hashes, eager-vs-graph identity, golden diffs, and format round-trips are all green.
+- **The PTX Plumber** *(Compute / MoE / GEMM Kernel Student)*: Lives in `ncu` SASS stalls, register-direct unpack, `prmt` LUTs, `__launch_bounds__`, and 0-spill register budgets.
+- **The Wave Scheduler** *(Attention / Memory / Split-K Student)*: Thinks in SM waves, L2 working sets, `movmatrix`, `cp.async` swizzles, and split-K writethroughs; hates tail waves and wasted barriers.
+- **The Graph Surgeon** *(Runtime / Scheduling / Overlap Student)*: Allergic to CPU bubbles (`> 50 µs`) and global grid barriers; hunts down CUDA Graph conditional nodes and 1-step-ahead overlap.
+- **The Quant Blacksmith** *(Quantization / Format Student)*: Speaks packed block layouts, `__dp4a`, and streaming cache hints; refuses to unpack a super-block header twice.
+- **The Hanging Judge** *(End-of-Round Integrator & Verifier)*: Assumes every patch has a hidden regression until proven innocent by full test suites, interleaved same-window A/B/A/B benchmarks, and fresh profiler counters.
+- **The Butcher** *(End-of-Round `unslop` & Style Auditor)*: Mercilessly strips prose comments, Java stutter, duplicated boilerplate, and inline lint pragmas — scoring wins in `−LOC` and `0` lint violations without losing speed.
 
 It also holds the page path, with the page instructions copied in (students have no skill loader). You write it; what you cannot find on the machines (access, locks, budgets), ask the owner once. Measurement rules stay in the student agent file.
 
@@ -213,7 +225,7 @@ Write every bar before the first run, have the measurement student run it on the
   - the stop rule: the deliverable done or a kill bar fired, with the hold budget as a cap (reaching it means report and ask);
   - what to report.
 - **Students** are always the `research-student` agent type; audits and cold reads use a fresh general-purpose agent. Each spawn gets:
-  - a persona fitting the line ("a senior GPU kernel engineer", "a senior diffusion-model researcher", "a senior search-infrastructure engineer");
+  - a sharp, opinionated specialist persona drawn from `briefs/HOUSE.md` and opened at the top of `briefs/<id>.md` (e.g., *The Roofline Physicist*, *The Bit-Exact Warden*, *The PTX Plumber*, *The Wave Scheduler*, *The Graph Surgeon*, *The Quant Blacksmith*, *The Hanging Judge*, *The Butcher* — naming its mindset, tools, and what it refuses to tolerate, never a generic title);
   - a model: **Sonnet by default** (every port, package, measurement, integration and review); an Opus student at effort high only when the job is really hard. That means designing a line, a new kernel or algorithm with no reference to port, or a numerics hunt nobody can specify step by step. The brief says in one line why it needs Opus. A Sonnet prompt is complete and short: who it is, the files to read, its worktree and scope, the acceptance with numbers, the GPU and lock rules, the shell rules, and the report's length;
   - an id `S<round>-<nn>` in spawn order, never reused or renumbered, used everywhere (page, PLAN.md, SCHEDULE.md, LOG.md, card ids).
 - **Token budget:** every tool call resends the agent's whole context, so an agent's cost is its context × its calls, and long-lived agents dominate the bill.
