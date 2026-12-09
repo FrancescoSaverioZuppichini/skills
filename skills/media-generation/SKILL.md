@@ -1,6 +1,6 @@
 ---
 name: media-generation
-description: Use EVERY time you make an image, video or voice with the lab's ComfyUI workflows, or write, review or audit a prompt for one: character swap in a video or a photo, face swap, outfit swap, remove anything from a photo, text to image, clone a reference image's vibe, character sheet, upscale, censor, text to speech. Each task says which workflow, which inputs, what to write, the run command, how to check the result and the lessons we paid for; each model says how to prompt it.
+description: Use EVERY time you make an image, video or voice with the lab's ComfyUI workflows, or write, review or audit a prompt for one: character swap in a video or a photo, face swap, outfit swap, remove anything from a photo, text to image, clone a reference image's vibe, character sheet, image and video upscale, censor, text to speech. Each task says which workflow, which inputs, what to write, the run command, how to check the result and the lessons we paid for; each model says how to prompt it.
 ---
 
 # Media generation
@@ -19,7 +19,8 @@ description: Use EVERY time you make an image, video or voice with the lab's Com
 | Build a character sheet (front, back, head) | `tasks/image-character-sheet.md` | `qwen-character-sheet-build` + `seedvr2-upsample` | `models/qwen-image-edit.md` |
 | An image from a text description | `tasks/image-text-to-image.md` | `krea2-text-to-image` | `models/krea2.md` |
 | A new image with a reference photo's look, the character in it | `tasks/image-clone-vibe.md` | `krea2-clone-vibe` | `models/krea2.md` |
-| Upscale an image ×2 or ×4 | `tasks/image-upscale.md` | `seedvr2-upsample` | no prompt |
+| Upscale or enhance an image ×1, ×2 or ×4 | `tasks/image-upscale.md` | `seedvr2-upsample` (default) or `kandinsky-image-upscale` (fast 2D alt) | no prompt |
+| Upscale a video ×2 or ×4 (audio preserved) | `tasks/video-upscale.md` | `seedvr2-video-upscale` (default) or `kandinsky-video-upscale` | no prompt |
 | Censor nudity in an image | `tasks/image-censor.md` | `nudenet-censor` | no prompt |
 | Speech from text in a cloned voice | `tasks/speech-text-to-speech.md` | `qwen3-text-to-speech` | `models/qwen3-tts.md` |
 | What is said or sung in a clip, with word times (swap `<d>` lines, captions) | `tasks/speech-transcribe.md` | `scripts/transcribe.py` (Whisper) | no prompt |
